@@ -49,6 +49,7 @@ class OnBoardingScreen extends StatelessWidget {
                   CustomContainerWidget(
                     onTap: () {
                       context.pushReplacementNamed(RouteNames.home);
+                      
                     },
                     height: 50.rh(context),
                     width: double.infinity,
