@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -66,6 +67,9 @@ class FillterSectionWidget extends ConsumerWidget {
                   // physics: AlwaysScrollableScrollPhysics(),
                   itemCount: listAIrlines.length,
                   itemBuilder: (context, index) {
+                    if (listAIrlines.isEmpty) {
+                      return Center(child: CupertinoActivityIndicator(color: AppColor.kAppBar,));
+                    }
                     final valueeee = listAIrlines[index]['name'];
                     return CheckboxListTile(
                       value: listAIrlines[index]['isSelected'],
