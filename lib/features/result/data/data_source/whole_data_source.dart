@@ -15,9 +15,9 @@ class WholeDataSource {
       log('parsing data to hit Api >>>>>>>>>>>>>>>>>');
       var response = await client.get(EndPoints.bigJasonResult);
       if (response is Map<String, dynamic>) {
-        log('response data of the hiited api${response}');
+        log('response data of the hiited api$response');
         sqlService.clearData();
-        final apiResponseModel = CaxitMainModelClass.fromJson(response);
+        final apiResponseModel = FlightApiResponse.fromJson(response);
         final ourData = apiResponseModel.data;
         await sqlService.insertData(ourData);
         return ourData;

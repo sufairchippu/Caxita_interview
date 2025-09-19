@@ -38,10 +38,11 @@ class ApiDataNotifier extends StateNotifier<Data?> {
 
       result.fold(
         (failure) {
-          log("Error: ${failure.message}");
+          log("Error: ${failure.message}.>>>>>>>>>>>>>>>>>>>>>");
         },
         (data) {
           state = data;
+          ref.read(localDataNotifierProvider.notifier).addData(state!);
         },
       );
     } finally {

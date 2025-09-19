@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:interview_caxita/core/constants/asset_const/svg_const.dart';
 import 'package:interview_caxita/core/constants/widgets/custom_container_widget.dart';
 import 'package:interview_caxita/core/mesurment/reponsive_size.dart';
 import 'package:interview_caxita/core/theme/app_color/app_color.dart';
 import 'package:interview_caxita/core/theme/text/app_text.dart';
 import 'package:interview_caxita/core/utils/ui_utils.dart';
+import 'package:interview_caxita/features/result/presentation/providers/sql_provider.dart';
 
-class FillterSectionWidget extends StatelessWidget {
+class FillterSectionWidget extends ConsumerWidget {
   const FillterSectionWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final listAIrlines = ref
+        .watch(localDataNotifierProvider.notifier)
+        .getInitialSelectionList();
     return InkResponse(
       onTap: () {
         Uiutils.showBottomSheet(
@@ -42,7 +48,7 @@ class FillterSectionWidget extends StatelessWidget {
                     color: AppColor.kAppBar,
                     fw: FontWeight.w600,
                   ),
-                  Spacer(),
+                  const Spacer(),
                   InkResponse(
                     onTap: () {},
                     child: Uiutils.getTextWidget(
@@ -58,12 +64,16 @@ class FillterSectionWidget extends StatelessWidget {
                 child: ListView.builder(
                   // shrinkWrap: true,
                   // physics: AlwaysScrollableScrollPhysics(),
-                  itemCount: 15,
+                  itemCount: listAIrlines.length,
                   itemBuilder: (context, index) {
-                    final valueeee = '$index';
+                    final valueeee = listAIrlines[index]['name'];
                     return CheckboxListTile(
-                      value: false,
-                      onChanged: (value) {},
+                      value: listAIrlines[index]['isSelected'],
+                      onChanged: (value) {
+                        ref
+                            .read(localDataNotifierProvider.notifier)
+                            .toggleSelection(listAIrlines, valueeee);
+                      },
                       activeColor: AppColor.kPrimaryColo,
                       checkboxShape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(6.rf(context)),
@@ -94,6 +104,10 @@ class FillterSectionWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CustomContainerWidget(
+                      onTap: () {
+                        context.pop();
+                      },
+
                       radius: 8.rf(context),
                       child: Center(
                         child: Uiutils.getTextWidget(
@@ -109,7 +123,10 @@ class FillterSectionWidget extends StatelessWidget {
                   Expanded(
                     child: CustomContainerWidget(
                       radius: 8.rf(context),
-                      onTap: () {},
+                      onTap: () {
+                        context.pop();
+                      },
+
                       child: Center(
                         child: Uiutils.getTextWidget(
                           context,

@@ -57,7 +57,7 @@ class CustomContainerWidget extends StatelessWidget {
                           ), // shadow color
                       blurRadius: 8, // soften the shadow
                       spreadRadius: 1, // extend the shadow
-                      offset: Offset(0, 3), // x: right-left, y: down-up
+                      offset: const Offset(0, 3), // x: right-left, y: down-up
                     ),
                   ]
                 : [],

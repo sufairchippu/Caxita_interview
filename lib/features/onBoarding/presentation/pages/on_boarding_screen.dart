@@ -38,7 +38,7 @@ class OnBoardingScreen extends StatelessWidget {
                     height: 45.rh(context),
                     width: 140.rw(context),
                   ),
-                  Spacer(),
+                  const Spacer(),
                   Uiutils.getTextWidget(
                     context,
                     'DISCOVER THE WORLD WITH THE BEST FLIGHTS',
@@ -49,7 +49,6 @@ class OnBoardingScreen extends StatelessWidget {
                   CustomContainerWidget(
                     onTap: () {
                       context.pushReplacementNamed(RouteNames.home);
-                      
                     },
                     height: 50.rh(context),
                     width: double.infinity,
@@ -58,7 +57,8 @@ class OnBoardingScreen extends StatelessWidget {
                       child: Uiutils.getTextWidget(
                         context,
                         'CONTINUE',
-                        textStyle: TextStyleType.mediumRegular,
+                        textStyle: TextStyleType.subHeading,
+                        fs: 16.rf(context),
                         color: AppColor.kWhite,
                       ),
                     ),

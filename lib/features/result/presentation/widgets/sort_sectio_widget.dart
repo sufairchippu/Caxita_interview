@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:interview_caxita/core/constants/asset_const/svg_const.dart';
 import 'package:interview_caxita/core/constants/widgets/custom_container_widget.dart';
 import 'package:interview_caxita/core/mesurment/reponsive_size.dart';
@@ -38,13 +39,13 @@ class SortSectionWidget extends StatelessWidget {
                     color: AppColor.kblackShade,
                     textStyle: TextStyleType.mediumregular2,
                   ),
-                  Spacer(),
+                  const Spacer(),
                   // Uiutils.getTextWidget(context, 'namessssss')
                   CustomContainerWidget(
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_up,
                         color: AppColor.kWhite,
@@ -56,7 +57,7 @@ class SortSectionWidget extends StatelessWidget {
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_down,
                         color: AppColor.kWhite,
@@ -70,16 +71,16 @@ class SortSectionWidget extends StatelessWidget {
                 children: [
                   Uiutils.getTextWidget(
                     context,
-                    'Airlines',
+                    'Duration',
                     color: AppColor.kblackShade,
                     textStyle: TextStyleType.mediumregular2,
                   ),
-                  Spacer(),
+                  const Spacer(),
                   CustomContainerWidget(
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_up,
                         color: AppColor.kWhite,
@@ -91,7 +92,7 @@ class SortSectionWidget extends StatelessWidget {
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_down,
                         color: AppColor.kWhite,
@@ -105,16 +106,16 @@ class SortSectionWidget extends StatelessWidget {
                 children: [
                   Uiutils.getTextWidget(
                     context,
-                    'Airlines',
+                    'Price',
                     color: AppColor.kblackShade,
                     textStyle: TextStyleType.mediumregular2,
                   ),
-                  Spacer(),
+                  const Spacer(),
                   CustomContainerWidget(
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_up,
                         color: AppColor.kWhite,
@@ -126,7 +127,7 @@ class SortSectionWidget extends StatelessWidget {
                     color: AppColor.kblackShade,
                     height: 25.rh(context),
                     width: 30.rw(context),
-                    child: Center(
+                    child: const Center(
                       child: Icon(
                         Icons.keyboard_arrow_down,
                         color: AppColor.kWhite,
@@ -141,6 +142,10 @@ class SortSectionWidget extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CustomContainerWidget(
+                      onTap: () {
+                        context.pop();
+                      },
+
                       radius: 8.rf(context),
                       child: Center(
                         child: Uiutils.getTextWidget(
@@ -156,7 +161,9 @@ class SortSectionWidget extends StatelessWidget {
                   Expanded(
                     child: CustomContainerWidget(
                       radius: 8.rf(context),
-                      onTap: () {},
+                      onTap: () {
+                        context.pop();
+                      },
                       child: Center(
                         child: Uiutils.getTextWidget(
                           context,
