@@ -48,7 +48,7 @@ class FillterSectionWidget extends ConsumerWidget {
                     color: AppColor.kAppBar,
                     fw: FontWeight.w600,
                   ),
-                  const Spacer(),
+                  Spacer(),
                   InkResponse(
                     onTap: () {},
                     child: Uiutils.getTextWidget(

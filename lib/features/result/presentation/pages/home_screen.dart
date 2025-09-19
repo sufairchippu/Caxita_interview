@@ -46,8 +46,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       } else {
         log('Local data found, using cached data');
       }
-
-      ref.read(localDataNotifierProvider.notifier).getInitialSelectionList();
     });
   }
 
@@ -90,7 +88,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         onTap: () {
                           context.pop();
                         },
-                        child: const Icon(Icons.arrow_back, color: AppColor.kWhite),
+                        child: const Icon(
+                          Icons.arrow_back,
+                          color: AppColor.kWhite,
+                        ),
                       ),
                       pinned: true,
                       // floating: false,
